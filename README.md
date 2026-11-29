@@ -1,21 +1,46 @@
-# rotacerta
-# RotaCerta - Aplicativo de Apoio Logístico para Entregadores
+# RotaCerta
 
-Projeto semestral desenvolvido para a disciplina de **Programação para Dispositivos Móveis** da Universidade Municipal de São Caetano do Sul (USCS), ministrada pelo Prof. Me. Raphael Lopes de Souza.
+Aplicativo Flutter que reúne consulta de endereços, condições do tempo e controle de caixa para motociclistas e entregadores autônomos.
 
-## Integrantes do Grupo
-- Rafael da Silva Melo
-- Nicolas Henrique Mendes
-- Miguel Varjão
-- Leonardo de Paula
+## Funcionalidades
 
-## Objetivo do Projeto
-Auxiliar motoboys e entregadores autônomos na rotina diária de trabalho, reunindo em uma interface simples três ferramentas práticas: conferência rápida de endereços por CEP com lista de paradas do dia, monitoramento climático com alerta de segurança para a região de destino e fechamento de caixa diário com extrato de ganhos e custos de combustível.
+| Tela | O que você pode fazer |
+| --- | --- |
+| **Endereços** | Consultar um CEP pelo ViaCEP, complementar o endereço com número ou bloco e adicionar ou remover paradas da lista do dia. |
+| **Clima Rota** | Ver temperatura, sensação térmica, umidade e velocidade do vento pelo Open-Meteo. A tela exibe um alerta conforme a condição meteorológica e a velocidade do vento. |
+| **Caixa/Gastos** | Registrar ganhos e gastos, consultar o extrato e acompanhar o saldo líquido. A cotação do dólar em reais, consultada na AwesomeAPI, aparece como referência. |
 
-## APIs Integradas
-1. **ViaCEP (`viacep.com.br`):** Consulta de logradouro, bairro e município a partir do CEP informado.
-2. **Open-Meteo (`api.open-meteo.com`):** Consulta de temperatura, sensação térmica, umidade, velocidade do vento e condição climática em tempo real nas cidades do Grande ABC e São Paulo.
-3. **AwesomeAPI (`economia.awesomeapi.com.br`):** Consulta de indicador econômico em tempo real para referência na tela de custos e fechamento de caixa.
+A consulta de clima cobre São Caetano do Sul, Santo André, São Bernardo do Campo, Mauá, Diadema e o centro de São Paulo. As consultas às APIs exigem conexão com a internet. As paradas e os lançamentos ficam em memória e são reiniciados ao sair da aba correspondente.
 
-## Protótipo e Pesquisa de Campo
-Os arquivos do protótipo de baixa fidelidade e a planilha eletrônica com a tabulação da pesquisa de campo realizada com 15 profissionais da área estão disponíveis na pasta `/docs` deste repositório.
+## Como executar no Android
+
+Com o Flutter instalado, um emulador Android ativo ou um aparelho conectado, execute os comandos abaixo a partir da raiz do repositório. O projeto usa Dart 3, conforme o `pubspec.yaml`.
+
+```sh
+flutter create --platforms=android --project-name rotacerta .
+flutter pub get
+flutter run
+```
+
+O primeiro comando gera os arquivos da plataforma Android, que precisam ser criados no primeiro uso do clone.
+
+## Estrutura
+
+- `lib/main.dart` inicia o aplicativo.
+- `lib/screens/` contém a navegação principal e as três telas.
+- `lib/services/api_service.dart` concentra as consultas às APIs externas.
+- `docs/` reúne o protótipo, a pesquisa de campo e as capturas do aplicativo.
+
+## Protótipo e pesquisa de campo
+
+- [Protótipo de baixa fidelidade](docs/prototipo_baixa_fidelidade.png)
+- [Pesquisa de campo tabulada com 15 profissionais](docs/pesquisa_campo_tabulada.xlsx)
+- [Capturas das telas do aplicativo](docs/prints_sistema/)
+
+## Projeto acadêmico
+
+Projeto semestral da disciplina de **Programação para Dispositivos Móveis** da Universidade Municipal de São Caetano do Sul (USCS), ministrada pelo Prof. Me. Raphael Lopes de Souza.
+
+**Integrantes**
+
+Rafael da Silva Melo, Nicolas Henrique Mendes, Miguel Varjão e Leonardo de Paula.
